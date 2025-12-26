@@ -2,9 +2,9 @@ package mailgun
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/mailgun/mailgun-go/v4"
-	"github.com/pkg/errors"
 )
 
 // Mailgun struct holds necessary data to communicate with the Mailgun API.
@@ -40,11 +40,11 @@ func (m *Mailgun) AddReceivers(addresses ...string) {
 // Send takes a message subject and a message body and sends them to all previously set chats. Message body supports
 // html as markup language.
 func (m Mailgun) Send(ctx context.Context, subject, message string) error {
-	mailMessage := m.client.NewMessage(m.senderAddress, subject, message, m.receiverAddresses...)
+	mailMessage := mailgun.NewMessage(m.senderAddress, subject, message, m.receiverAddresses...)
 
 	_, _, err := m.client.Send(ctx, mailMessage)
 	if err != nil {
-		return errors.Wrap(err, "failed to send mail using Mailgun service")
+		return fmt.Errorf("send message: %w", err)
 	}
 
 	return nil
