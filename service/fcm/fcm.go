@@ -9,7 +9,7 @@ import (
 	"firebase.google.com/go/v4/messaging"
 	"github.com/appleboy/go-fcm"
 
-	"github.com/nikoksr/notify"
+	"github.com/casdoor/notify"
 )
 
 // Compile-time check that Service satisfies the Notifier interface.
